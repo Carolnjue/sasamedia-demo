@@ -38,7 +38,15 @@ footer = re.sub(r'\(function\(\)\{var M="/wp-content/uploads/.*?t\(0\);\}\)\(\);
 assert '/wp-content' not in footer
 
 shutil.rmtree(os.path.join(HERE, 'dist'), ignore_errors=True)
-os.makedirs(OUT)
+os.makedirs(os.path.join(OUT, 'assets'))
+# shared styles and script go to assets/ (cached once for all pages)
+links = '\n'.join(re.findall(r'<link[^>]+>', head))
+css = '\n'.join(re.findall(r'<style>(.*?)</style>', head, re.S))
+open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(fix(css) + '\n.zp-page{left:auto!important;width:auto!important;margin-left:0!important}html{scroll-behavior:smooth}\n')
+js = '\n'.join(re.findall(r'<script>(.*?)</script>', footer, re.S))
+open(os.path.join(OUT, 'assets', 'site.js'), 'w', encoding='utf-8').write(fix(js))
+footer = re.sub(r'<script>.*?</script>', '', footer, flags=re.S)
+head = links + '\n<link rel="stylesheet" href="' + P + 'assets/site.css?v=1">'
 for f, folder, title in PAGES:
     body = strip_c(rd(f))
     html = f'''<!doctype html>
@@ -51,8 +59,7 @@ for f, folder, title in PAGES:
 <meta name="referrer" content="no-referrer">
 <title>{title}</title>
 <meta name="description" content="{DESC}">
-{fix(head)}
-<style>.zp-page{{left:auto!important;width:auto!important;margin-left:0!important}}html{{scroll-behavior:smooth}}</style>
+{head}
 </head>
 <body class="sasa-demo">
 {fix(header)}
@@ -60,6 +67,7 @@ for f, folder, title in PAGES:
 {fix(body)}
 </main>
 {fix(footer)}
+<script src="{P}assets/site.js?v=1"></script>
 </body>
 </html>
 '''
@@ -88,6 +96,9 @@ for name, h in alls.items():
     if '/wp-content' in h: bad.append((name, 'wp-content left'))
     for href in re.findall(r'href="(' + re.escape(P) + r'[^"]*)"', h):
         path, _, anc = href[len(P):].partition('#')
+        if path.startswith('assets/'):
+            if not os.path.exists(os.path.join(OUT, path.split('?')[0])): bad.append((name, 'missing asset ' + href))
+            continue
         page = os.path.join(path, 'index.html') if path else 'index.html'
         if page not in alls: bad.append((name, 'missing page ' + href))
         elif anc and f'id="{anc}"' not in alls[page]: bad.append((name, 'missing anchor ' + href))
