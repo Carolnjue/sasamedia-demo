@@ -9,7 +9,7 @@ sends an `X-Robots-Tag: noindex, nofollow` header. It is a plain folder (not Wor
 
 ## Build
     python3 build.py            # -> dist/sasamediademo/
-Upload the contents of `dist/sasamediademo/` to `public_html/sasamediademo/` on each domain.
+The built folder is committed too, ready to upload: `dist/sasamediademo/`. Upload its contents to `public_html/sasamediademo/` on each domain.
 
 - `src/`   delivered site code (WPCode snippets 1–3 and the five page bodies) — the original WordPress build
 - `media/` the 27 photographs (Unsplash licence; ids in `media/SOURCES.txt`)

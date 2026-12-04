@@ -1,0 +1,9 @@
+# Sasa Media demo: private preview, reachable by link only
+DirectoryIndex index.html
+Options -Indexes
+<IfModule mod_headers.c>
+Header always set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex"
+</IfModule>
+<IfModule LiteSpeed>
+Header always set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex"
+</IfModule>
