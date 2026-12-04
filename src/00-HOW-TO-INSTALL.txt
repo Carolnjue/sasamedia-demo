@@ -1,0 +1,39 @@
+SASA MEDIA WEBSITE — INSTALL GUIDE (WPCode + Pagelayer)
+Built by Pentarch Communications
+
+SITE TITLE:        Sasa Media Services Limited | Strategic Communications, Media & Development Communication
+TAGLINE / DESC:    Nairobi-based corporate publishing, media and development communication agency. Strategic communications, media monitoring, C4D campaigns, publishing and media buying for public institutions and NGOs across East Africa. MCK Reg. MCKMH1618.
+(WordPress > Settings > General: Site Title + Tagline. Use the description for SEO meta too.)
+
+PART A — GLOBAL CODE IN WPCODE (do once)
+Code Snippets > + Add Snippet > Add Your Custom Code > Code Type: HTML Snippet. Paste, set location, Active, Save.
+  WPCODE-1-head-styles.html     Location: Site Wide Header   (fonts + all styles)
+  WPCODE-2-header.html          Location: Site Wide Body     (top bar, header, mega menus, mobile menu)
+  WPCODE-3-footer-scripts.html  Location: Site Wide Footer   (footer, floating LinkedIn button, site script)
+The styles hide the theme's own header and footer. If one still shows, switch it off in Appearance > Customize.
+
+PART B — PAGE CONTENT IN PAGELAYER
+Create each page with exactly this address (slug), then: Edit with Pagelayer > one Full Width row, 0 padding >
+one Custom HTML widget > paste the file > template "Full width / no sidebar" > hide page title > Publish.
+  01-home-page.html            ->  /                      (Home)
+  02-about-page.html           ->  /about/                (About)
+  03-services-page.html        ->  /services/             (Services)
+  04-work-page.html            ->  /our-work/             (Our Work)
+  05-contact-page.html         ->  /contact/              (Contact)
+
+PART C — NOTES FOR THIS SITE
+- LOGO: no official logo was supplied, so the files carry a placeholder "sasa media" wordmark (inline SVG).
+  When you have the real logo, upload it to Media and replace the two "data:image/svg+xml;base64,..." values in WPCODE-2 and WPCODE-3.
+- IMAGES (IMPORTANT): all 27 photographs are in the "sasa-media" folder (sasa-media-images.zip): high-resolution (2400px)
+  stock photographs from Unsplash (free licence), chosen for Nairobi, media and public-sector work. Each one is used ONCE on the
+  whole site, menus included.
+  1. WordPress > Media > Library: delete any old copies of these files first (otherwise WordPress renames the new ones "-1").
+  2. Media > Add New > drag in ALL 27 files from sasa-media. Keep the file names exactly as they are.
+  The code expects them at <your site>/wp-content/uploads/2026/10/<file name>. If WordPress files them in a later
+  month folder, a small script in WPCODE-3 finds them automatically, so nothing breaks.
+  Check one: open <your site>/wp-content/uploads/2026/10/sm-nairobi-day.jpg in the browser.
+- Every link on the site points to one of the five pages below, so create all five with exactly these slugs.
+- MEDIA PULSE on the home and services pages is a demo with clearly labelled sample data. It does not claim real figures.
+- No social media accounts were supplied, so no social icons or floating LinkedIn button are shown. Add them in site.py when available.
+
+Clear any cache plugin and the host cache after installing, then check desktop and phone.
