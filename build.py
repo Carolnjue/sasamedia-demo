@@ -42,11 +42,11 @@ os.makedirs(os.path.join(OUT, 'assets'))
 # shared styles and script go to assets/ (cached once for all pages)
 links = '\n'.join(re.findall(r'<link[^>]+>', head))
 css = '\n'.join(re.findall(r'<style>(.*?)</style>', head, re.S))
-open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(fix(css) + '\n.zp-page{left:auto!important;width:auto!important;margin-left:0!important}html{scroll-behavior:smooth}\n')
+open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(fix(css) + '\n.zp-page{left:auto!important;width:auto!important;margin-left:0!important}html{scroll-behavior:smooth}\n' + fix(rd('overrides.css')))
 js = '\n'.join(re.findall(r'<script>(.*?)</script>', footer, re.S))
-open(os.path.join(OUT, 'assets', 'site.js'), 'w', encoding='utf-8').write(fix(js))
+open(os.path.join(OUT, 'assets', 'site.js'), 'w', encoding='utf-8').write(fix(js) + '\n' + rd('overrides.js'))
 footer = re.sub(r'<script>.*?</script>', '', footer, flags=re.S)
-head = links + '\n<link rel="stylesheet" href="' + P + 'assets/site.css?v=1">'
+head = links + '\n<link rel="stylesheet" href="' + P + 'assets/site.css?v=2">'
 for f, folder, title in PAGES:
     body = strip_c(rd(f))
     html = f'''<!doctype html>
@@ -67,7 +67,7 @@ for f, folder, title in PAGES:
 {fix(body)}
 </main>
 {fix(footer)}
-<script src="{P}assets/site.js?v=1"></script>
+<script src="{P}assets/site.js?v=2"></script>
 </body>
 </html>
 '''
