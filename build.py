@@ -69,14 +69,14 @@ for f, folder, title, pdesc in PAGES:
 <meta property="og:site_name" content="Sasa Media Services Limited">
 <meta property="og:title" content="{(title.split(' | ')[0] + ' · Sasa Media Services') if folder else 'Sasa Media Services Limited'}">
 <meta property="og:description" content="{pdesc}">
-<meta property="og:image" content="{OG_HOST}{P}assets/og-image.jpg?v=1">
+<meta property="og:image" content="{OG_HOST}{P}assets/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sasa Media Services Limited: Public institutions deserve to be heard.">
+<meta property="og:image:alt" content="Sasa Media Services Limited website home page">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{(title.split(' | ')[0] + ' · Sasa Media Services') if folder else 'Sasa Media Services Limited'}">
 <meta name="twitter:description" content="{pdesc}">
-<meta name="twitter:image" content="{OG_HOST}{P}assets/og-image.jpg?v=1">
+<meta name="twitter:image" content="{OG_HOST}{P}assets/og-image.jpg?v=2">
 <meta name="theme-color" content="#0E1030">
 <link rel="icon" type="image/svg+xml" href="{P}assets/favicon.svg">
 <link rel="apple-touch-icon" href="{P}assets/apple-touch-icon.png">
