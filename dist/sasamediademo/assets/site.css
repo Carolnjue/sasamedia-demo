@@ -1580,7 +1580,7 @@ html body .zv-bars .b{font-size:13px!important}}
 
 .zp-page{left:auto!important;width:auto!important;margin-left:0!important}html{scroll-behavior:smooth}
 /* ===== Demo fixes (Dec 2026): heroes fit the screen, a different hero on every page, no sideways scrolling on phones ===== */
-:root{--sm-top:116px}
+:root{--sm-top:131px}@media (max-width:760px){:root{--sm-top:121px}}
 /* Home carousel hero: exactly one screen below the top bar + header */
 html body .zp-hero{height:calc(100vh - var(--sm-top));height:calc(100svh - var(--sm-top));min-height:500px!important;max-height:980px}
 html body .zp-hero>.wrap{padding:40px 0 118px!important;align-content:center}
