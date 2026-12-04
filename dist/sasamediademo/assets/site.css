@@ -1701,3 +1701,10 @@ html body .sm-ph-contact .pin b{color:#fff!important}html body .sm-ph-contact .p
 html body .sm-ph-split h1,html body .sm-ph-contact h1{text-shadow:none!important}
 html body .zp-page .sm-ph-split h1 .gold,html body .zp-page .sm-ph-contact h1 .gold,html body :is(.sm-ph-split,.sm-ph-contact) .gold{color:var(--life)!important}
 @media (max-height:780px) and (min-width:981px){html body .zp-hero .side{display:none}html body .zp-hero>.wrap{grid-template-columns:1fr}}
+
+/* Hero photos stay put while the page scrolls over them (desktop; phones scroll them normally) */
+@media (min-width:1025px) and (hover:hover){
+  html body .zp-hero .slide,html body .zp-ph .bgi{background-attachment:fixed!important;background-position:center top!important;animation:none!important}
+  html body .zp-hero .slide,html body .zp-hero .slide.on{transform:none!important}
+  html body .zp-ph .bgi{transform:none!important}
+}

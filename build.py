@@ -46,7 +46,7 @@ open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(fix(c
 js = '\n'.join(re.findall(r'<script>(.*?)</script>', footer, re.S))
 open(os.path.join(OUT, 'assets', 'site.js'), 'w', encoding='utf-8').write(fix(js) + '\n' + rd('overrides.js'))
 footer = re.sub(r'<script>.*?</script>', '', footer, flags=re.S)
-head = links + '\n<link rel="stylesheet" href="' + P + 'assets/site.css?v=3">'
+head = links + '\n<link rel="stylesheet" href="' + P + 'assets/site.css?v=4">'
 for f, folder, title in PAGES:
     body = strip_c(rd(f))
     html = f'''<!doctype html>
